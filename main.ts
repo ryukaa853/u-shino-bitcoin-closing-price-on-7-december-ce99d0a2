@@ -36,6 +36,12 @@ function validateLine(line: string): void {
   if (!line.includes("7 Dec")) {
     throw new Error("entry line must name the target day 7 Dec");
   }
+  // The reasoning sentence must name a concrete level behind the call
+  // (the brief asks for a level, catalyst, flow or pattern), not a
+  // vague mood: it must cite the $42,000 low or the $45,000 support.
+  if (!line.includes("$42,000") && !line.includes("$45,000")) {
+    throw new Error("entry line must name a concrete level ($42,000 low or $45,000 support)");
+  }
   const firstPrice = line.match(/\$\d[\d,]*/);
   if (!firstPrice || /-\s*\$/.test(line.slice(firstPrice.index ?? 0))) {
     throw new Error("entry line must make one definite price call");
